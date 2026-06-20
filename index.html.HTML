@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do List App</title>
+
+    <style>
+        body{
+            margin:0;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:plum;
+            font-family:Arial, sans-serif;
+        }
+
+        .container{
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.2);
+            text-align:center;
+            width:400px;
+        }
+
+        h1{
+            color:rgb(61, 103, 117);
+            margin-bottom:10px;
+        }
+
+        h2{
+            font-size:16px;
+            color:rebeccapurple;
+            margin-bottom:20px;
+        }
+
+        input{
+            width:70%;
+            padding:10px;
+            border:2px solid #2575fc;
+            border-radius:8px;
+            outline:none;
+        }
+
+        button{
+            padding:10px 15px;
+            border:none;
+            border-radius:8px;
+            background:greenyellow;
+            color:white;
+            cursor:pointer;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:plum;
+            transform:scale(1.05);
+        }
+
+        ul{
+            list-style:none;
+            padding:0;
+            margin-top:20px;
+        }
+
+        li{
+            background:#f4f4f4;
+            padding:10px;
+            margin:10px 0;
+            border-radius:8px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        li button{
+            background:green;
+            padding:5px 10px;
+        }
+
+        li button:hover{
+            background:darkred;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>To-Do List App</h1>
+
+        <h2>Add your Task and we will complete it. Easy to save your list.</h2>
+
+        <input type="text" id="taskinput" placeholder="Enter Task">
+
+        <button onclick="addTask()">Add Task</button>
+
+        <ul id="list"></ul>
+
+    </div>
+
+    <script>
+
+        let tasks = [];
+
+        function addTask() {
+
+            let taskinput = document.getElementById("taskinput").value;
+
+            if(taskinput === "") {
+                alert("Enter a task");
+                return;
+            }
+
+            tasks.push(taskinput);
+
+            let li = document.createElement("li");
+            li.innerHTML = taskinput;
+
+            let deletebtn = document.createElement("button");
+            deletebtn.innerHTML = "Delete";
+
+            deletebtn.onclick = function() {
+                li.remove();
+            };
+
+            li.appendChild(deletebtn);
+
+            document.getElementById("list").appendChild(li);
+
+            document.getElementById("taskinput").value = "";
+        }
+
+    </script>
+
+</body>
+</html>
